@@ -8,7 +8,7 @@ const hospital = process.argv.includes('--hospital')
 const out = hospital ? 'dist' : 'docs'
 mkdirSync(out+'/assets', {recursive:true})
 if (hospital) {
-  for (const file of ['mark.svg','chimei.png','lungs.webp','learn.webp','copd.webp','ventilator.webp','style.css','site.js'])
+  for (const file of ['mark.svg','chimei.png','lungs.webp','learn.webp','copd.webp','ventilator.webp','style.css','site.js','internship.pdf'])
     copyFileSync('docs/assets/'+file, 'dist/assets/'+file)
 }
 const write = (name,contents) => writeFileSync(`${out}/${name}`,contents.replace(/[ \t]+$/gm,'')+'\n','utf8')

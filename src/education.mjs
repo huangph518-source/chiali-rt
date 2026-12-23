@@ -96,6 +96,7 @@ export default [
       <h2>轉銜前可以問什麼？</h2>
       <p>家屬可以先確認目前需要呼吸器的原因、下一階段的照護目標，以及什麼情況下會重新評估。若考慮返家，也可以詢問照顧者要學習的技能、設備維護與遇到問題時的聯絡方式。</p>
       <p><a class="text-link" href="ward.html">了解慢性呼吸照護病房與轉入準備</a></p>
+      <p>準備返家時，可先查閱佳里奇美居家護理所的<a href="https://sub.chimei.org.tw/3d300n/index.php/service/sv02" target="_blank" rel="noopener noreferrer">服務項目</a>與<a href="https://sub.chimei.org.tw/3d300n/index.php/service/sv04" target="_blank" rel="noopener noreferrer">申請方式</a>，再和團隊確認適用的服務。</p>
       <h2>照護流程</h2>
       <p>${carePlan}</p>
     `
@@ -113,6 +114,7 @@ export default [
       </ol>
       <h2>探病和費用如何確認？</h2>
       <p>請在到院前向病房確認當天的探視時段、人數與感染管制規定。若想了解住院費用，可請承辦人員分別說明健保給付、部分負擔、生活照護和耗材等項目。</p>
+      <p><a href="https://www.chimei.org.tw/main/cmh_department/54120/guide/32300/guide09.html" target="_blank" rel="noopener noreferrer">佳里奇美醫院住院須知</a>　<a href="https://www.chimei.org.tw/main/cmh_department/54120/guide/32300/guide09.html#data08" target="_blank" rel="noopener noreferrer">陪探病規定</a></p>
       <p><a class="text-link" href="ids.html">比較不同階段的呼吸照護</a></p>
       <h2>延伸閱讀</h2>
       <p>${carePlan}</p>
@@ -163,7 +165,7 @@ export default [
       </ul>
       <h2>離開單位前</h2>
       <p>完成當日負責的工作與紀錄，向指導教師交班，確認還有哪些事項要追蹤。課程、作業和評核日期請以當期實習通知為準。</p>
-      <p><a class="text-link" href="training.html">準備實習學習重點</a></p>
+      <p><a href="courses.html">實習課程</a>　<a href="assessment.html">評核方式</a>　<a href="resources.html">下載實習學習單</a></p>
       <h2>延伸閱讀</h2>
       <p><a class="text-link" href="https://www.chimei.org.tw/main/cmh_department/59019/manual/%E7%97%85%E4%BA%BA%E6%AC%8A%E5%88%A9%E6%9B%B8.pdf" target="_blank" rel="noopener noreferrer">奇美醫院｜病人權利書（PDF）</a></p>
     `
@@ -187,8 +189,59 @@ export default [
         <li><a class="text-link" href="students.html">實習生須知與報到準備</a></li>
         <li><a class="text-link" href="ids.html">呼吸器依賴整合照護的四個階段</a></li>
         <li><a class="text-link" href="decision.html">認識氣切醫病共享決策</a></li>
-        <li><a class="text-link" href="https://sub.chimei.org.tw/57810/index.php/research/research03/research03-1" target="_blank" rel="noopener noreferrer">奇美醫院呼吸治療科｜呼吸治療學系實習生臨床教學</a></li>
+        <li><a href="resources.html">下載臨床實習學習單</a></li>
       </ul>
+    `
+  },
+  {
+    id: 'courses',
+    title: '實習課程',
+    body: `
+      <p>在慢性呼吸照護病房（RCW），實習生會跟著臨床教師查房、觀察示範、參與個案討論，練習把床邊觀察整理成照護計畫。</p>
+      <h2>帶著三個問題進病房</h2>
+      <ol>
+        <li><strong>病人為什麼來到這裡？</strong>先認識病房工作流程與團隊分工，再從<a href="ids.html">呼吸器依賴整合照護</a>了解病人轉入病房的原因。</li>
+        <li><strong>團隊怎麼評估每天的變化？</strong>在教師帶領下閱讀胸部影像和照護紀錄，觀察氧氣治療、人工呼吸道照護與不同呼吸支持方式的使用情形。</li>
+        <li><strong>病人和家屬接下來要準備什麼？</strong>參與肺部復原與呼吸器脫離評估的討論，了解團隊如何安排出院準備和居家照護。</li>
+      </ol>
+      <h2>討論前的準備</h2>
+      <p>選一個觀察到的變化，寫下你想向教師確認的問題。請略去可識別個人的資訊。可先閱讀<a href="training.html">實習學習重點</a>，再下載<a href="resources.html">空白學習單</a>。</p>
+      <p>課程主題參考民國 114 年 9 月教學訓練計畫。實際課表、操作範圍及作業依當期安排與臨床教師指導。</p>
+    `
+  },
+  {
+    id: 'assessment',
+    title: '實習評核方式',
+    body: `
+      <p><strong>以下為民國 114 年 9 月（2025 年 9 月）實習梯次的範例。</strong>請先向臨床指導教師確認本梯次的評分比例、通過標準及繳交日期。</p>
+      <h2>當時如何評分？</h2>
+      <table aria-label="民國 114 年 9 月實習評分範例">
+        <thead><tr><th scope="col">評核項目</th><th scope="col">占比</th><th scope="col">評核內容</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">實習表現與臨床技術</th><td>70%</td><td>依學習目標、實習紀錄與慢性呼吸照護臨床實習評值表評估。</td></tr>
+          <tr><th scope="row">實習心得回饋</th><td>30%</td><td>回顧遇到的挑戰、團隊合作經驗與未來職涯方向。</td></tr>
+        </tbody>
+      </table>
+      <p>該梯次的通過標準為總分達 60 分。資料來自本組民國 114 年 9 月實習教學訓練計畫。</p>
+      <h2>如何準備心得？</h2>
+      <p>可以從一次向團隊提問的經驗開始。當時你想釐清什麼？教師或其他同仁的回饋如何影響你的判斷？下次遇到類似情況，你會怎麼做？</p>
+      <p><a href="resources.html">下載臨床實習學習單</a></p>
+    `
+  },
+  {
+    id: 'resources',
+    title: '實習學習單下載',
+    body: `
+      <p>這份單頁學習單供個人練習，適合查房前列出問題、課後整理觀察與教師回饋。請勿填寫病人姓名、病歷號、床號或其他可識別個人的資訊。</p>
+      <h2>臨床實習學習單</h2>
+      <p><a href="assets/internship.pdf" download="臨床實習學習單.pdf">下載空白學習單（PDF，A4 一頁）</a>　<a href="assets/internship.pdf" target="_blank" rel="noopener noreferrer">開啟列印</a></p>
+      <h2>使用方式</h2>
+      <ol>
+        <li>查房前選一項學習主題，寫下想請教老師的問題。</li>
+        <li>討論後記錄自己的觀察，以及老師提醒你再確認的地方。</li>
+        <li>離開單位前，寫下明天可以執行的一件事。</li>
+      </ol>
+      <p>正式作業與評值表請向學校或當期臨床指導教師領取。本站不收件，也不儲存實習紀錄。</p>
     `
   }
 ]

@@ -90,8 +90,8 @@ export default [
       <p>胸腔內科醫師與呼吸治療師共同照護有呼吸困難、肺部疾病或呼吸器使用需求的病人。點選醫師姓名，可在佳里奇美醫院胸腔內科網站查閱專長與經歷。</p>
       <h2>主治醫師</h2>
       <ul class="doctors">
-        <li>${external(department + '/20-members01/3-kuang-ming-liao','廖光明醫師')}</li>
-        <li>${external(department + '/20-members01/4-ming-hung-chang','張明閎醫師')}</li>
+        <li>${external(department + '/20-members01/3-kuang-ming-liao','廖光明醫師')}　內科部部長、胸腔內科主治醫師<br>診治氣喘、肺炎及支氣管擴張症等肺部疾病，並提供安寧緩和照護。</li>
+        <li>${external(department + '/20-members01/4-ming-hung-chang','張明閎醫師')}　胸腔內科主治醫師<br>評估咳嗽、咳血、胸痛及胸悶等症狀，診治氣喘、肺結核及支氣管炎等疾病。</li>
       </ul>
       <p>醫師名單及職務以${external(department,'胸腔內科醫療陣容')}為準。</p>
       <h2>門診資訊</h2>

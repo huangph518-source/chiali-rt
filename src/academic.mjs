@@ -13,6 +13,9 @@ export default [
       </ul>
       <h2>從臨床提問，與同儕交流</h2>
       <p>病人在門診學會使用吸入器，回家後還能正確操作嗎？這類日常提問，引導團隊持續檢視衛教方式，也促成肺阻塞照護與肺部復原的跨團隊研究。呼吸治療師透過院內外課程、研討會和期刊，分享實務經驗與研究成果。</p>
+      <h2>醫事人員聯合訓練</h2>
+      <p>佳里奇美醫院接受其他醫院委託，為醫事人員提供「長期呼吸器依賴病人之肺部復原」訓練，共 8 小時。此課程與學生臨床實習分開辦理。</p>
+      <p><a class="text-link" href="https://www.chimei.org.tw/main/cch_department/39002/training/醫事人員聯合訓練.pdf#page=3" target="_blank" rel="noopener noreferrer">醫事人員聯合訓練課程表（民國 115 年 3 月版，PDF 第 3 頁）</a></p>
       <p><a class="text-link" href="activities.html">認識教學活動</a>　<a class="text-link" href="research.html">瀏覽歷年研究主題</a></p>
     `
   },
@@ -44,8 +47,14 @@ export default [
     body: `
       <p>團隊從加護病房、慢性呼吸照護病房與門診的照護經驗出發，研究呼吸器脫離、肺部復原與肺阻塞照護，也分享教學及品質改善成果。</p>
       <h2>歷年發表主題</h2>
-      <p>以下依民國年度整理 34 項期刊論文、研討會發表與臨床經驗分享，點選年度可查看主題摘要。</p>
+      <p>以下依民國年度整理 36 項期刊論文、研討會發表與臨床經驗分享，點選年度可查看主題摘要。</p>
       <details open>
+        <summary>115 年度（1 項）</summary>
+        <ol>
+          <li><a class="text-link" href="https://www.seccm.org.tw/magazine/n_info.asp?rep_id=308&amp;source_id=1" target="_blank" rel="noopener noreferrer">加護病房使用呼吸器之呼吸衰竭病人身體質量指數與預後之關係探討</a><br>陳妙玉、黃柏豪。台灣急重症醫學雜誌，2026 年 6 月，第 11 卷第 2 期，59–66 頁。</li>
+        </ol>
+      </details>
+      <details>
         <summary>114 年度（2 項）</summary>
         <ol>
           <li>加護病房呼吸衰竭病人的身體質量指數與預後有何關聯</li>
@@ -53,8 +62,9 @@ export default [
         </ol>
       </details>
       <details>
-        <summary>113 年度（4 項）</summary>
+        <summary>113 年度（5 項）</summary>
         <ol>
+          <li><a class="text-link" href="https://pubmed.ncbi.nlm.nih.gov/38302365/" target="_blank" rel="noopener noreferrer">腹部沙袋訓練對慢性呼吸衰竭病人橫膈肌功能與運動耐力的影響（PubMed）</a><br>台灣醫學會雜誌，2024 年 10 月，第 123 卷第 10 期，1087–1092 頁。</li>
           <li>建立呼吸照護病房入住標準流程，評估照護品質的變化</li>
           <li>以主題式教案培訓呼吸治療師的臨床實務能力</li>
           <li>地區醫院推行肺阻塞組合式照護的經驗</li>

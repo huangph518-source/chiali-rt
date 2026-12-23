@@ -12,6 +12,7 @@
 | src/layout.mjs | 共用頁首頁尾、選單、首頁輪播、內頁與搜尋索引 |
 | src/icons.mjs | 快速連結圖示 |
 | docs/assets/style.css 與 site.js | 響應式版面、列印、選單、輪播與站內搜尋 |
+| docs/assets/internship.pdf | 一頁式空白實習學習單，供個人練習，正式表單請洽臨床教師 |
 | docs/assets/ | 院徽、分頁圖示、WebP 示意圖與網站資源 |
 
 維護端使用 Node.js 22 或以上版本。網站本身可直接放在靜態主機或一般網站子目錄，不需要安裝套件、資料庫或後端服務。
@@ -21,7 +22,9 @@
 3. 預覽請開啟 `docs/index.html`，更新 GitHub Pages 時一併提交 src 與 docs。直接變更 docs 內 HTML 或搜尋索引會在下次產生頁面時被覆寫。
 4. 院方上架使用 `node build.mjs --hospital` 及 `node src/check.mjs dist`。將 dist 內全部內容上傳至同一個目錄，首頁為 index.html。院方版移除設計預覽提示及 noindex。
 
-請使用乾淨的發行目錄，撤下舊頁時同步檢查舊檔與外部引用。以 UTF-8 提供 HTML、CSS、JavaScript，伺服器應支援 PNG、WebP、SVG。搜尋在使用者瀏覽器內完成，站外網站按下連結才會開啟。本站不提供病歷、掛號資料收集、登入或管理後台。
+請使用乾淨的發行目錄，撤下舊頁時同步檢查舊檔與外部引用。以 UTF-8 提供 HTML、CSS、JavaScript，伺服器應支援 PNG、WebP、SVG 及 PDF。搜尋在使用者瀏覽器內完成，站外網站按下連結才會開啟。本站不提供病歷、掛號資料收集、登入或管理後台。
+
+學習單與課程資料以個人練習為目的。實習評分範例限民國 114 年 9 月梯次，請勿直接視為現行規定。ChatGPT Sites 為獨立部署，更新 GitHub 後需另同步預覽目錄內容到 Sites。
 
 ## 圖像與資料
 

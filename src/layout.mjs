@@ -4,17 +4,21 @@ import academic from './academic.mjs'
 import education from './education.mjs'
 
 const pages = [...department, ...academic, ...education]
+const internship = {
+  title: '實習生專區', en: 'Clinical Internship',
+  ids: ['students','courses','training','assessment','resources']
+}
 const groups = [
   ['最新公告','News', ['news']],
   ['部門介紹','About Us', ['about','mission','organization','role','services']],
   ['醫療陣容','Our Team', ['team','therapists']],
-  ['學術教學','Education &amp; Research', ['teaching','activities','research','students','training']],
+  ['學術教學','Education &amp; Research', ['teaching','activities','research']],
   ['醫療品質','Quality of Care', ['quality','prizes','honors']],
   ['衛教園地','Health Education', ['education','copd','videos','ids','ward','decision']]
 ].map(([title,en,ids]) => ({ title,en,ids }))
 const byId = Object.fromEntries(pages.map(item => [item.id,item]))
-const groupOf = id => groups.find(g => g.ids.includes(id))
-const sectionOf = id => ['students','training'].includes(id) ? '實習生專區' : groupOf(id).title
+const groupOf = id => internship.ids.includes(id) ? internship : groups.find(g => g.ids.includes(id))
+const sectionOf = id => groupOf(id).title
 const title = '佳里奇美醫院胸腔內科 呼吸治療組'
 const icons = {
   arrow: 'M3 12h18m-7-7 7 7-7 7', up: 'M12 21V3m-8 8 8-8 8 8',
@@ -32,7 +36,9 @@ const mark = '<img src="assets/mark.svg" alt="" width="54" height="60">'
 const current = (test) => test?' aria-current="page"':''
 const navlink = (id, active) => `<a href="${id}.html"${current(id===active)}>${byId[id].title}${id===active?icon('arrow'):''}</a>`
 function header(active) {
-  const nav = groups.map(({title,ids}) => {
+  const nav = groups.map(({title,ids:sectionIds}) => {
+    // Only the top menu combines the two sections. Article links stay within each section.
+    const ids = sectionIds[0] === 'teaching' ? [...sectionIds, ...internship.ids] : sectionIds
     const cls = ids.includes(active)?' class="active"':''
     if(['team','news'].includes(ids[0])) return `<a${cls} href="${ids[0]}.html"${current(ids[0]===active)}>${title}</a>`
     return `<details${cls}><summary>${title}${icon('down')}</summary><div class="dropdown">${ids.map(id=>navlink(id,active)).join('')}</div></details>`
@@ -89,12 +95,13 @@ const services = [
 ]
 function home() {
   return `<main id="main">
+    <h1 class="visually-hidden">${title}</h1>
     <section class="hero" aria-label="精選主題" aria-roledescription="輪播">
       <div aria-live="polite" class="stage">
         ${slides.map(([art,caption,en,desc,cta,target,secondary,secondTarget],i)=>`<div class="slide" ${i?'hidden':''}>
           <img class="art" alt="" src="assets/${art}.webp" ${i?'fetchpriority="low"':'fetchpriority="high"'}>
           <div class="hero-copy">
-            <${i?'h2':'h1'}>${caption}</${i?'h2':'h1'}>
+            <h2>${caption}</h2>
             <div class="subtitle" lang="en">${en}</div>
             <p>${desc}</p>
             <div class="actions"><a class="pill primary" href="${target}.html">${cta} ${icon('arrow')}</a>
@@ -132,13 +139,7 @@ function home() {
 }
 
 function article({id,title,body}) {
-  const group=groupOf(id)
-  let {ids, en}=group
-  const section = sectionOf(id)
-  if(section!==group.title) {
-    ids = ['students','training']
-    en = 'Clinical Internship'
-  }
+  const { ids, en, title:section } = groupOf(id)
   const i = ids.indexOf(id)
   const prev = ids[i-1], next=ids[i+1]
   const related = ids.length>1? ids:['news','team','services','education']
