@@ -2,6 +2,7 @@ import {pictogram} from './icons.mjs'
 import department from './department.mjs'
 import academic from './academic.mjs'
 import education from './education.mjs'
+import summaries from './summaries.mjs'
 
 const pages = [...department, ...academic, ...education]
 const internship = {
@@ -10,9 +11,9 @@ const internship = {
 }
 const groups = [
   ['最新公告','News', ['news']],
-  ['部門介紹','About Us', ['about','mission','organization','role','services']],
-  ['醫療陣容','Our Team', ['team','therapists']],
-  ['學術教學','Education &amp; Research', ['teaching','activities','research']],
+  ['單位介紹','About Us', ['about','mission','organization','role','services']],
+  ['醫療團隊','Our Team', ['team','therapists']],
+  ['教學研究','Education &amp; Research', ['teaching','activities','research']],
   ['醫療品質','Quality of Care', ['quality','prizes','honors']],
   ['衛教園地','Health Education', ['education','copd','videos','ids','ward','decision']]
 ].map(([title,en,ids]) => ({ title,en,ids }))
@@ -53,18 +54,18 @@ function header(active) {
           ${nav}
           <a class="mobile-only" href="students.html">實習生專區</a>
           <a class="mobile-only" href="honors.html">優良事蹟</a>
-          <a class="mobile-only" href="https://www.chimei.org.tw/" target="_blank" rel="noopener noreferrer">回院首頁 ${icon('external')}</a>
+          <a class="mobile-only" href="https://www.chimei.org.tw/" target="_blank" rel="noopener noreferrer">奇美首頁 ${icon('external')}</a>
         </nav>
         <div class="tools">
           <button type="button" class="search-open js" aria-label="站內搜尋" aria-haspopup="dialog">${icon('search')}</button>
-          <a class="hospital-link" href="https://www.chimei.org.tw/" target="_blank" rel="noopener noreferrer" title="奇美醫療體系首頁（另開視窗）">回院首頁 ${icon('external')}</a>
+          <a class="hospital-link" href="https://www.chimei.org.tw/" target="_blank" rel="noopener noreferrer" title="奇美醫療體系首頁（另開視窗）">奇美首頁 ${icon('external')}</a>
           <button class="toggle js" aria-controls="navigation" aria-expanded="false" aria-label="開啟選單">${icon('menu')}${icon('close')}</button>
         </div>
       </div>
     </header>
     <dialog id="search" aria-labelledby="search-title">
       <div class="search-top"><h2 id="search-title">站內搜尋</h2><button aria-label="關閉搜尋" class="search-close">${icon('close')}</button></div>
-      <label class="field">${icon('search')}<input type="search" maxlength="80" placeholder="輸入關鍵字，例如肺阻塞、實習" aria-label="搜尋關鍵字" autocomplete="off" autofocus></label>
+      <label class="field">${icon('search')}<input type="search" maxlength="80" placeholder="搜尋肺阻塞、呼吸器、實習等主題" aria-label="搜尋關鍵字" autocomplete="off" autofocus></label>
       <p role="status"></p><div class="results"></div>
     </dialog>`
 }
@@ -72,26 +73,26 @@ function footer(preview) {
   return `<footer>
       <div class="shell contact">
         <a href="index.html">${mark}佳里奇美醫院　呼吸治療組</a>
-        <span>${icon('pin')}台南市佳里區佳興里佳里興606號</span>
-        <a href="tel:+88667263333">${icon('tel')}(06) 726-3333 分機 37380</a>
+        <span>${icon('pin')}臺南市佳里區佳興里佳里興 606 號</span>
+        <a href="tel:+88667263333">${icon('tel')}(06) 726-3333 轉分機 37380</a>
         <a class="back" href="#top">${icon('up')}回到頁面頂端</a>
       </div>
-      ${preview?'<div class="preview">網站設計預覽版　院方正式資訊請見 <a href="https://www.chimei.org.tw/">奇美醫療體系網站</a></div>':''}
+      ${preview?'<div class="preview">本網站為設計預覽版。最新就醫資訊請見 <a href="https://www.chimei.org.tw/">奇美醫療體系網站</a></div>':''}
     </footer>`
 }
 const slides = [
-  ['lungs','呼吸治療組','Section of Respiratory Therapy','從急重症到慢性照護，陪伴您安心呼吸。','認識本組','about','衛教園地','education'],
-  ['copd','認識肺阻塞','Understanding COPD','用國語或台語，了解肺阻塞的日常照護。','衛教影片','videos','認識疾病','copd'],
-  ['learn','臨床教學','Clinical Education','從床邊觀察到個案討論，跟著團隊學習。','教學特色','teaching','實習須知','students']
+  ['lungs','呼吸治療組','Section of Respiratory Therapy','從重症照護到返家準備，陪您安心呼吸。','認識本組','about','衛教園地','education'],
+  ['copd','認識肺阻塞','Understanding COPD','咳嗽、有痰、容易喘，何時該就醫？','認識症狀','copd','觀看影片','videos'],
+  ['learn','臨床教學','Clinical Education','從床邊觀察到交班，學習評估呼吸變化。','教學特色','teaching','實習須知','students']
 ]
 const shortcuts = [
-  ['hospital','部門介紹','about'],['team','醫療陣容','team'],['trophy','優良事蹟','honors'],
-  ['book','學術教學','teaching'],['shield','醫療品質','quality'],['graduation','實習生專區','students']
+  ['hospital','單位介紹','about'],['team','醫療團隊','team'],['trophy','優良事蹟','honors'],
+  ['book','教學研究','teaching'],['shield','醫療品質','quality'],['graduation','實習生專區','students']
 ]
 const services = [
-  ['急重症呼吸照護','提供加護病房與急重症病人的呼吸支持與整合照護。','services.html#acute'],
-  ['慢性呼吸照護','協助長期使用呼吸器的病人與家屬規劃後續照護。','ward.html'],
-  ['肺阻塞照護與衛教','提供肺阻塞個案管理、吸入器使用與日常照護衛教。','copd.html']
+  ['急重症呼吸照護','在急診與加護病房評估呼吸狀況，提供氧氣治療與呼吸器支持。','services.html#acute'],
+  ['慢性呼吸照護','了解慢性呼吸照護病房的轉入流程、應備文件與探病規定。','ward.html'],
+  ['肺阻塞照護與衛教','認識常見症狀與肺功能檢查，為看診做好準備。','copd.html']
 ]
 function home() {
   return `<main id="main">
@@ -127,11 +128,11 @@ function home() {
     </section>
     <section class="health">
       <div class="shell">
-        <div><h2>衛教園地 <small lang="en">Health Education</small></h2><p>給病人與家屬的呼吸照護指南。</p>
-          <a class="more" href="education.html">瀏覽衛教園地 ${icon('arrow')}</a></div>
+        <div><h2>衛教園地 <small lang="en">Health Education</small></h2><p>了解日常照護，準備與醫師討論的問題。</p>
+          <a class="more" href="education.html">查看所有衛教主題 ${icon('arrow')}</a></div>
         <div class="guides">
           <a href="videos.html">${pictogram('video')}肺阻塞衛教影片${icon('arrow')}</a>
-          <a href="decision.html">${pictogram('consult')}氣切醫病共享決策${icon('arrow')}</a>
+          <a href="decision.html">${pictogram('consult')}繼續插管或氣切？${icon('arrow')}</a>
         </div>
       </div>
     </section>
@@ -166,7 +167,7 @@ function article({id,title,body}) {
 
 export function html(page, preview) {
   const mainTitle = (page ? page.title + '｜' : '') + title + (preview?'｜設計預覽':'')
-  const description = page ? plain(page.body).slice(0,110) : '佳里奇美醫院胸腔內科呼吸治療組提供急重症與慢性呼吸照護、肺阻塞衛教、呼吸器依賴整合照護、學術研究及實習生資訊。'
+  const description = summaries[page?.id ?? 'index']
   return `<!doctype html>
 <html lang="zh-Hant-TW" class="no-js">
 <head>
@@ -188,6 +189,6 @@ export function html(page, preview) {
 </body>
 </html>`
 }
-function plain(str) { return str.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim() }
-export const index = pages.map(({id,title,body}) => ({id, title, section:sectionOf(id), text:plain(body)}))
+function plain(str) { return str.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').replace(/ +([，。？、）])/g,'$1').trim() }
+export const index = pages.map(({id,title,body}) => ({id, title, section:sectionOf(id), summary:summaries[id], text:plain(body)}))
 export {pages}

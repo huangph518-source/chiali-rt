@@ -134,6 +134,7 @@ function checkSearch() {
     const file = entry?.id + '.html'
     if (!entry?.id || !pages.has(file)) fail(indexFile, '找不到對應網頁　' + file)
     else if (entry.title !== pages.get(file).name) fail(indexFile, '標題與 h1 不符　' + file)
+    if (!entry.summary?.trim() || !/[。？！]$/.test(entry.summary)) fail(indexFile, '搜尋摘要必須是完整的句子　' + file)
     if (found.has(file)) fail(indexFile, '重複文章　' + file)
     found.add(file)
   }

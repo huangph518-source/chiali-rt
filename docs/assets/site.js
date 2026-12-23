@@ -87,6 +87,13 @@
   const status = $('#search [role=status]')
   const topics = ['肺阻塞','呼吸器','氣切','實習','門診','教學']
   const normalize = s => s.normalize('NFKC').toLowerCase().replaceAll('臺','台')
+  // 舊版頁名與民眾常用詞，仍能找到相應的文章。
+  const aliases = {
+    about:'部門介紹 組織簡介', team:'醫療陣容 看診 掛號', role:'呼吸治療師專業定位',
+    teaching:'學術教學', education:'衛教主題', decision:'氣切醫病共享決策 氣管切開術',
+    ward:'轉病房 轉院 探視', training:'實習學習重點', resources:'實習學習單下載 實習生表單',
+    copd:'慢性阻塞性肺疾病 肺阻塞症狀', videos:'國台語衛教影片'
+  }
   function render() {
     results.replaceChildren()
     const term = normalize(field.value.trim())
@@ -101,19 +108,23 @@
       return
     }
     const words=term.split(/\s+/)
+    const rank = item => {
+      if(normalize(item.title).includes(term)) return 3
+      if(normalize(aliases[item.id] || '').includes(term)) return 2
+      return words.every(word => normalize(item.summary).includes(word)) ? 1 : 0
+    }
     const hits = window.RT_INDEX.filter(item => {
-      const body = normalize([item.section,item.title,item.text].join(' '))
+      const body = normalize([item.section,item.title,item.summary,item.text,aliases[item.id]].join(' '))
       return words.every(word => body.includes(word))
-    }).sort((a,b)=>Number(normalize(b.title).includes(term))-Number(normalize(a.title).includes(term)))
-    status.textContent = hits.length ? `找到 ${hits.length} 筆相關內容` : '找不到相符的內容，請試試其他關鍵字。'
+    }).sort((a,b)=>rank(b)-rank(a))
+    status.textContent = hits.length ? `找到 ${hits.length} 篇相關文章` : '找不到相關文章。請縮短關鍵字，或試試「肺阻塞」「呼吸器」「實習」。'
     hits.forEach(hit=>{
       const link=document.createElement('a')
       link.href=hit.id+'.html'
       const label=document.createElement('strong')
       label.textContent=hit.section+' ‧ '+hit.title
       const excerpt=document.createElement('span')
-      const start=Math.max(0,normalize(hit.text).indexOf(words[0])-16)
-      excerpt.textContent=(start?'…':'')+hit.text.slice(start,start+68)+(hit.text.length>start+68?'…':'')
+      excerpt.textContent=hit.summary
       link.append(label,excerpt)
       results.append(link)
     })

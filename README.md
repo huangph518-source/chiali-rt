@@ -9,6 +9,7 @@
 | src/department.mjs | 公告、部門、服務與團隊介紹 |
 | src/academic.mjs | 教學、研究、品質與優良事蹟 |
 | src/education.mjs | 衛教、國台語影片與實習資訊 |
+| src/summaries.mjs | 首頁與各內頁的網頁摘要及站內搜尋摘要，請與文章同步修訂 |
 | src/layout.mjs | 共用頁首頁尾、選單、首頁輪播、內頁與搜尋索引 |
 | src/icons.mjs | 快速連結圖示 |
 | docs/assets/style.css 與 site.js | 響應式版面、列印、選單、輪播與站內搜尋 |
@@ -17,7 +18,7 @@
 
 維護端使用 Node.js 22 或以上版本。網站本身可直接放在靜態主機或一般網站子目錄，不需要安裝套件、資料庫或後端服務。
 
-1. 編輯上述來源檔。新增頁面時，將唯一的英文 id 放入 layout.mjs 的 groups，並加入合適的入口。公告請附日期和院方來源。
+1. 編輯上述來源檔。新增頁面時，將唯一的英文 id 放入 layout.mjs 的 groups，並加入合適的入口，在 summaries.mjs 補上對應的完整短句。改動頁名時，請在 site.js 的 aliases 保留必要的舊稱。公告請附日期和院方來源。
 2. 執行 `node build.mjs` 產生預覽檔，再執行 `node src/check.mjs`。需要連線檢查站外網站時，加上 `--external`。
 3. 預覽請開啟 `docs/index.html`，更新 GitHub Pages 時一併提交 src 與 docs。直接變更 docs 內 HTML 或搜尋索引會在下次產生頁面時被覆寫。
 4. 院方上架使用 `node build.mjs --hospital` 及 `node src/check.mjs dist`。將 dist 內全部內容上傳至同一個目錄，首頁為 index.html。院方版移除設計預覽提示及 noindex。
